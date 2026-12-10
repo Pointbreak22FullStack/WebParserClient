@@ -1,6 +1,9 @@
 import {Component, computed, inject, signal} from '@angular/core';
 import {CommonModule} from '@angular/common';
-import {Router, RouterModule} from '@angular/router';
+import {NavigationEnd, Router, RouterModule} from '@angular/router';
+import {filter} from 'rxjs';
+import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
+import {LayoutService} from '../../services/layout.service';
 import {OverlayModule} from '@angular/cdk/overlay';
 import {AuthorizationService} from '../../services/authorization-service';
 import {AuthService} from '../../services/auth-service';
@@ -30,7 +33,16 @@ export class Sidebar {
   private router = inject(Router);
   private authService = inject(AuthService);
 
+  protected layout = inject(LayoutService);
+
   isProfileOpen = signal(false);
+
+  constructor() {
+    // На мобильных закрываем выдвижное меню после перехода
+    this.router.events
+      .pipe(filter(e => e instanceof NavigationEnd), takeUntilDestroyed())
+      .subscribe(() => this.layout.closeSidebar());
+  }
 
   // Получаем данные пользователя из claims
   // В OpenID Connect имя обычно в 'name', а почта в 'email'

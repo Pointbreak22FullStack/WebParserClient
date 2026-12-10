@@ -10,8 +10,8 @@ import { ToastService, ToastType } from '../../services/toast.service';
   styles: [`
     .toast {
       display: flex; align-items: flex-start; gap: 0.7rem;
-      min-width: 18rem; max-width: 24rem; padding: 0.8rem 0.95rem;
-      border-radius: 12px; font-size: 12.5px; font-weight: 500;
+      min-width: min(18rem, calc(100vw - 2rem)); max-width: min(24rem, calc(100vw - 2rem)); padding: 0.8rem 0.95rem;
+      border-radius: 12px; font-size: 12.5px; overflow-wrap: anywhere; font-weight: 500;
       color: var(--color-foreground);
       background: linear-gradient(180deg, #1a1a1e, #131316);
       border: 1px solid var(--color-border-strong);

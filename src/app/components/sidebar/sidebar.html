@@ -1,15 +1,21 @@
-<aside class="sidebar relative flex flex-col w-[248px] shrink-0 h-screen border-r border-border bg-surface/80 backdrop-blur-xl">
+<div class="sidebar-scrim lg:hidden" [class.visible]="layout.sidebarOpen()" (click)="layout.closeSidebar()"></div>
+
+<aside class="sidebar flex flex-col w-[248px] max-w-[85vw] shrink-0 h-dvh border-r border-border bg-surface/95 lg:bg-surface/80 backdrop-blur-xl"
+       [class.open]="layout.sidebarOpen()">
   <div class="pointer-events-none absolute -top-24 -left-16 w-56 h-56 glow-orb opacity-60"></div>
 
   <!-- Логотип -->
   <div class="relative px-5 pt-5 pb-4 flex items-center gap-3">
-    <div class="logo-mark">
+    <div class="logo-mark shrink-0">
       <span>W</span>
     </div>
-    <div class="leading-tight">
+    <div class="leading-tight min-w-0 flex-1">
       <div class="font-display text-[15px] font-bold tracking-tight text-foreground">Web<span class="text-gradient">Parser</span></div>
-      <div class="text-[10.5px] text-faint-foreground tracking-wide">YouTube · TikTok · Instagram</div>
+      <div class="text-[10.5px] text-faint-foreground tracking-wide truncate">YouTube · TikTok · Instagram</div>
     </div>
+    <button type="button" (click)="layout.closeSidebar()" class="btn btn-ghost btn-icon lg:hidden -mr-1" aria-label="Закрыть меню">
+      <i class="pi pi-times text-[12px]"></i>
+    </button>
   </div>
 
   <nav class="relative flex-1 px-3 pt-2 pb-4 space-y-5 overflow-y-auto custom-scrollbar">

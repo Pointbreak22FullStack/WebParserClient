@@ -13,10 +13,10 @@
 
   <section class="card table-card">
     <div class="overflow-x-auto">
-      <table class="crm-table whitespace-nowrap">
+      <table class="crm-table">
         <thead>
         <tr>
-          <th class="w-32">Время</th>
+          <th class="w-24 sm:w-32">Время</th>
           <th class="">Событие</th>
           <th class="text-right"></th>
         </tr>
@@ -27,13 +27,13 @@
             @let color = getColorClass(log.type);
             <tr class="hover:bg-zinc-800/20 transition-colors group">
               <td class="">
-                <span class="text-xs text-zinc-500 font-mono italic">{{ log.time }}</span>
+                <span class="text-xs text-zinc-500 font-mono italic whitespace-nowrap">{{ log.time }}</span>
               </td>
 
               <td class="">
                 <div class="flex items-center gap-3">
-                  <div class="w-1.5 h-1.5 rounded-full shadow-sm" [ngClass]="'bg-' + color"></div>
-                  <span class="text-xs tracking-wide transition-colors" [ngClass]="'text-' + color">
+                  <div class="w-1.5 h-1.5 rounded-full shadow-sm shrink-0" [ngClass]="'bg-' + color"></div>
+                  <span class="text-xs tracking-wide transition-colors min-w-0 break-anywhere" [ngClass]="'text-' + color">
                     {{ log.message }}
                   </span>
                 </div>

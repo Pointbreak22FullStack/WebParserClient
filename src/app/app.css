@@ -1,1 +1,4 @@
-
+/* Единые отступы контента: меньше на телефоне, больше на десктопе */
+.app-main-padded { padding: 1rem; }
+@media (min-width: 640px)  { .app-main-padded { padding: 1.5rem; } }
+@media (min-width: 1024px) { .app-main-padded { padding: 1.5rem 2rem; } }

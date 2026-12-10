@@ -7,56 +7,56 @@
   </div></div>
 
   @if (store.state(); as data) {
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 items-start">
 
-      <div class="space-y-6">
+      <div class="space-y-4 sm:space-y-6">
 
-        <div class="card p-6 space-y-6">
+        <div class="card p-4 sm:p-6 space-y-6">
           <div>
             <h3 class="card-title">Поведение</h3>
             <p class="card-subtitle">Параметры работы ботов</p>
           </div>
 
           <div class="space-y-5">
-            <div class="flex items-center justify-between">
-              <div>
+            <div class="flex items-center justify-between gap-4">
+              <div class="min-w-0">
                 <label class="block text-xs text-zinc-300">Задержка между действиями (мс)</label>
                 <p class="text-[10px] text-zinc-600">Пауза между действиями бота</p>
               </div>
               <input type="number" [ngModel]="data.delayBetweenActionsMs" (ngModelChange)="onInputChange('delayBetweenActionsMs', $event)"
-                     class="field field-sm w-24 text-right">
+                     class="field field-sm w-24 shrink-0 text-right">
             </div>
 
-            <div class="flex items-center justify-between">
-              <div>
+            <div class="flex items-center justify-between gap-4">
+              <div class="min-w-0">
                 <label class="block text-xs text-zinc-300">Макс. параллельных задач</label>
                 <p class="text-[10px] text-zinc-600">Одновременных воркеров</p>
               </div>
               <input type="number" [ngModel]="data.maxParallelTasks" (ngModelChange)="onInputChange('maxParallelTasks', $event)"
-                     class="field field-sm w-24 text-right">
+                     class="field field-sm w-24 shrink-0 text-right">
             </div>
 
-            <div class="flex items-center justify-between pt-1">
-              <div>
+            <div class="flex items-center justify-between gap-4 pt-1">
+              <div class="min-w-0">
                 <label class="block text-xs text-zinc-300">Повтор при ошибке</label>
                 <p class="text-[10px] text-zinc-600">Автоматически повторять упавшие</p>
               </div>
               <button (click)="toggle('retryOnError')"
                       [ngClass]="data.retryOnError ? 'bg-accent-500' : 'bg-zinc-700'"
-                      class="w-10 h-5 rounded-full relative transition-colors focus:outline-none">
+                      class="w-10 h-5 shrink-0 rounded-full relative transition-colors focus:outline-none">
                 <div [ngClass]="data.retryOnError ? 'translate-x-5 bg-black' : 'translate-x-0.5 bg-zinc-400'"
                      class="absolute top-0.5 w-4 h-4 rounded-full shadow transition-transform duration-200"></div>
               </button>
             </div>
 
-            <div class="flex items-center justify-between pt-1">
-              <div>
+            <div class="flex items-center justify-between gap-4 pt-1">
+              <div class="min-w-0">
                 <label class="block text-xs text-zinc-300">Безголовый режим</label>
                 <p class="text-[10px] text-zinc-600">Браузер без UI</p>
               </div>
               <button (click)="toggle('headlessMode')"
                       [ngClass]="data.headlessMode ? 'bg-accent-500' : 'bg-zinc-700'"
-                      class="w-10 h-5 rounded-full relative transition-colors focus:outline-none">
+                      class="w-10 h-5 shrink-0 rounded-full relative transition-colors focus:outline-none">
                 <div [ngClass]="data.headlessMode ? 'translate-x-5 bg-black' : 'translate-x-0.5 bg-zinc-400'"
                      class="absolute top-0.5 w-4 h-4 rounded-full shadow transition-transform duration-200"></div>
               </button>
@@ -64,12 +64,12 @@
           </div>
         </div>
 
-        <div class="card p-6 space-y-6">
+        <div class="card p-4 sm:p-6 space-y-6">
           <h3 class="card-title">Антидетект</h3>
           <div class="space-y-5">
-            <div class="flex items-center justify-between">
-              <label class="text-xs text-zinc-300">Движок фингерпринта</label>
-              <div class="relative w-40">
+            <div class="flex items-center justify-between gap-4">
+              <label class="text-xs text-zinc-300 min-w-0">Движок фингерпринта</label>
+              <div class="relative w-36 sm:w-40 shrink-0">
                 <select [ngModel]="data.fingerprintEngine" (ngModelChange)="onInputChange('fingerprintEngine', $event)"
                         class="field field-sm text-right pr-8">
                   <option value="Собственный">Собственный</option>
@@ -81,21 +81,21 @@
               </div>
             </div>
 
-            <div class="flex items-center justify-between pt-1">
-              <label class="block text-xs text-zinc-300">Ротация User-Agent</label>
+            <div class="flex items-center justify-between gap-4 pt-1">
+              <label class="block text-xs text-zinc-300 min-w-0">Ротация User-Agent</label>
               <button (click)="toggle('rotateUserAgent')"
                       [ngClass]="data.rotateUserAgent ? 'bg-accent-500' : 'bg-zinc-700'"
-                      class="w-10 h-5 rounded-full relative transition-colors focus:outline-none">
+                      class="w-10 h-5 shrink-0 rounded-full relative transition-colors focus:outline-none">
                 <div [ngClass]="data.rotateUserAgent ? 'translate-x-5 bg-black' : 'translate-x-0.5 bg-zinc-400'"
                      class="absolute top-0.5 w-4 h-4 rounded-full shadow transition-transform duration-200"></div>
               </button>
             </div>
 
-            <div class="flex items-center justify-between pt-1">
-              <label class="block text-xs text-zinc-300">Симуляция поведения человека</label>
+            <div class="flex items-center justify-between gap-4 pt-1">
+              <label class="block text-xs text-zinc-300 min-w-0">Симуляция поведения человека</label>
               <button (click)="toggle('simulateHumanBehavior')"
                       [ngClass]="data.simulateHumanBehavior ? 'bg-accent-500' : 'bg-zinc-700'"
-                      class="w-10 h-5 rounded-full relative transition-colors focus:outline-none">
+                      class="w-10 h-5 shrink-0 rounded-full relative transition-colors focus:outline-none">
                 <div [ngClass]="data.simulateHumanBehavior ? 'translate-x-5 bg-black' : 'translate-x-0.5 bg-zinc-400'"
                      class="absolute top-0.5 w-4 h-4 rounded-full shadow transition-transform duration-200"></div>
               </button>
@@ -104,14 +104,14 @@
         </div>
       </div>
 
-      <div class="space-y-6">
+      <div class="space-y-4 sm:space-y-6">
 
-        <div class="card p-6 space-y-6">
+        <div class="card p-4 sm:p-6 space-y-6">
           <h3 class="card-title">Движок комментариев</h3>
           <div class="space-y-5">
-            <div class="flex items-center justify-between">
-              <label class="text-xs text-zinc-300">Режим генерации</label>
-              <div class="relative w-40">
+            <div class="flex items-center justify-between gap-4">
+              <label class="text-xs text-zinc-300 min-w-0">Режим генерации</label>
+              <div class="relative w-36 sm:w-40 shrink-0">
                 <select [ngModel]="data.generationMode" (ngModelChange)="onInputChange('generationMode', $event)"
                         class="field field-sm text-right pr-8">
                   <option value="LLM">LLM</option>
@@ -123,27 +123,27 @@
               </div>
             </div>
 
-            <div class="flex items-center justify-between pt-1">
-              <label class="block text-xs text-zinc-300">Интервал проверки (мин)</label>
+            <div class="flex items-center justify-between gap-4 pt-1">
+              <label class="block text-xs text-zinc-300 min-w-0">Интервал проверки (мин)</label>
               <input type="number" [ngModel]="data.checkIntervalMinutes" (ngModelChange)="onInputChange('checkIntervalMinutes', $event)"
-                     class="field field-sm w-24 text-right">
+                     class="field field-sm w-24 shrink-0 text-right">
             </div>
 
-            <div class="flex items-center justify-between pt-1">
-              <label class="block text-xs text-zinc-300">Авто-накрутка лайков</label>
+            <div class="flex items-center justify-between gap-4 pt-1">
+              <label class="block text-xs text-zinc-300 min-w-0">Авто-накрутка лайков</label>
               <button (click)="toggle('autoLikeEnabled')"
                       [ngClass]="data.autoLikeEnabled ? 'bg-accent-500' : 'bg-zinc-700'"
-                      class="w-10 h-5 rounded-full relative transition-colors focus:outline-none">
+                      class="w-10 h-5 shrink-0 rounded-full relative transition-colors focus:outline-none">
                 <div [ngClass]="data.autoLikeEnabled ? 'translate-x-5 bg-black' : 'translate-x-0.5 bg-zinc-400'"
                      class="absolute top-0.5 w-4 h-4 rounded-full shadow transition-transform duration-200"></div>
               </button>
             </div>
 
-            <div class="flex items-center justify-between pt-1">
-              <label class="block text-xs text-zinc-300">Репортить конкурентов</label>
+            <div class="flex items-center justify-between gap-4 pt-1">
+              <label class="block text-xs text-zinc-300 min-w-0">Репортить конкурентов</label>
               <button (click)="toggle('reportCompetitors')"
                       [ngClass]="data.reportCompetitors ? 'bg-accent-500' : 'bg-zinc-700'"
-                      class="w-10 h-5 rounded-full relative transition-colors focus:outline-none">
+                      class="w-10 h-5 shrink-0 rounded-full relative transition-colors focus:outline-none">
                 <div [ngClass]="data.reportCompetitors ? 'translate-x-5 bg-black' : 'translate-x-0.5 bg-zinc-400'"
                      class="absolute top-0.5 w-4 h-4 rounded-full shadow transition-transform duration-200"></div>
               </button>
@@ -151,7 +151,7 @@
           </div>
         </div>
 
-        <div class="card p-6 space-y-6">
+        <div class="card p-4 sm:p-6 space-y-6">
           <h3 class="card-title">Telegram-уведомления</h3>
           <div class="space-y-4">
             <div class="space-y-2">
@@ -177,7 +177,7 @@
     </div>
   }
 
-  <div class="flex gap-3 pt-2">
+  <div class="flex flex-wrap gap-3 pt-2">
     <button (click)="save()"
             [disabled]="store.isLoading()"
             class="btn btn-primary">

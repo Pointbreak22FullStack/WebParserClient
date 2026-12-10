@@ -1,17 +1,17 @@
 <div class="modal-backdrop">
   <div class="modal max-w-[440px]">
 
-    <div class="p-6">
+    <div class="p-5 sm:p-6">
       <h2 class="modal-title">{{ isEditMode() ? 'Редактировать' : 'Добавить аккаунт' }}</h2>
       <p class="modal-subtitle">Бот автоматически авторизуется и сохранит сессию</p>
     </div>
 
-    <form [formGroup]="accountForm" class="px-6 pb-6 space-y-4">
+    <form [formGroup]="accountForm" class="px-5 sm:px-6 pb-6 space-y-4">
 
 
 
       <div class="space-y-4 animate-in fade-in zoom-in-95 duration-200">
-        <div class="grid grid-cols-[100px_1fr] gap-2">
+        <div class="grid grid-cols-[84px_minmax(0,1fr)] sm:grid-cols-[100px_minmax(0,1fr)] gap-2">
           <div class="space-y-1.5">
             <label class="field-label">Код</label>
             <input formControlName="countryCode" type="text" class="field">
@@ -25,7 +25,7 @@
 
 
         <div class="space-y-4 animate-in fade-in zoom-in-95 duration-200">
-          <div class="grid grid-cols-2 gap-2">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-2">
           <div class="space-y-1.5">
             <label class="field-label">Логин</label>
             <input formControlName="login" type="text" class="field">
@@ -39,11 +39,11 @@
 
 
 
-      <div class="grid grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <input formControlName="firstName" placeholder="Имя" class="field">
         <input formControlName="lastName" placeholder="Фамилия" class="field">
       </div>
-      <div class="grid grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="space-y-1.5">
           <label class="field-label">Тип аккаунта (сеть)</label>
           <select formControlName="loginMethod" class="field">

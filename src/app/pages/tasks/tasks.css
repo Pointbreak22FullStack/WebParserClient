@@ -10,6 +10,12 @@
   height: 100%;
   gap: 14px;
 }
+/* На узких экранах таблица не помещается в высоту — даём странице расти */
+@media (max-width: 767.98px) {
+  :host { height: auto; }
+  .tasks-page { height: auto; }
+  .table-wrap { min-height: 0; flex: none; }
+}
 
 /* ── Button variants ─────────────────────────────── */
 .btn-outline {

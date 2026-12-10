@@ -3,6 +3,7 @@ import {CommonModule} from '@angular/common';
 import {NavigationEnd, Router, RouterLink} from '@angular/router';
 import {toSignal} from '@angular/core/rxjs-interop';
 import {filter, map, startWith} from 'rxjs';
+import {LayoutService} from '../../services/layout.service';
 
 const PAGE_TITLES: Record<string, { title: string; section: string }> = {
   '':           { title: 'Дашборд',     section: 'Обзор' },
@@ -26,6 +27,7 @@ const PAGE_TITLES: Record<string, { title: string; section: string }> = {
 })
 export class Header {
   private router = inject(Router);
+  protected layout = inject(LayoutService);
 
   private url = toSignal(
     this.router.events.pipe(

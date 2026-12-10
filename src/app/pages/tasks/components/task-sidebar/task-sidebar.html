@@ -18,7 +18,7 @@
     </div>
 
     <!-- Status row -->
-    <div class="px-5 py-3 border-b border-zinc-800/50 flex items-center gap-3 shrink-0">
+    <div class="px-5 py-3 border-b border-zinc-800/50 flex flex-wrap items-center gap-x-3 gap-y-1 shrink-0">
       <span class="px-2.5 py-1 rounded text-[10px] font-bold border"
             [ngClass]="getStatusClass(t.status)">
         {{ getStatusLabel(t.status) }}
@@ -47,8 +47,8 @@
         <div class="flex items-center gap-2 bg-zinc-900/50 border border-zinc-800 rounded-lg px-3 py-2.5">
           <span class="w-2 h-2 rounded-full shrink-0"
                 [ngClass]="getAccountDotClass(t.accounts[0].status)"></span>
-          <span class="text-zinc-200 text-sm">{{ t.accounts[0].accountSiteNick }}</span>
-          <span class="ml-auto px-2 py-0.5 rounded bg-zinc-800 text-zinc-500 text-[9px] uppercase tracking-wider">
+          <span class="text-zinc-200 text-sm min-w-0 truncate" [title]="t.accounts[0].accountSiteNick">{{ t.accounts[0].accountSiteNick }}</span>
+          <span class="ml-auto shrink-0 px-2 py-0.5 rounded bg-zinc-800 text-zinc-500 text-[9px] uppercase tracking-wider">
             {{ getAccountStatusLabel(t.accounts[0].status) }}
           </span>
         </div>
@@ -64,7 +64,7 @@
                 <span class="text-xs w-3 text-center shrink-0" [ngClass]="getResultColor(res.type)">
                   {{ getResultIcon(res.type) }}
                 </span>
-                <span class="text-xs text-zinc-400 flex-1">{{ getResultLabel(res.type) }}</span>
+                <span class="text-xs text-zinc-400 flex-1 min-w-0">{{ getResultLabel(res.type) }}</span>
                 <span class="text-sm font-bold font-mono" [ngClass]="getResultColor(res.type)">{{ res.count }}</span>
               </div>
             }
@@ -91,7 +91,7 @@
             @for (entry of getHistory(t); track $index) {
               <div class="flex gap-3 text-[11px]">
                 <span class="text-zinc-700 font-mono shrink-0">{{ formatHistoryTime(entry.time) }}</span>
-                <span [ngClass]="getLogClass(entry.level)">{{ entry.message }}</span>
+                <span class="min-w-0 break-anywhere" [ngClass]="getLogClass(entry.level)">{{ entry.message }}</span>
               </div>
             }
           </div>

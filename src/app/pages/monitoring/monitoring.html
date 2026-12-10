@@ -11,7 +11,7 @@
     </button>
   </div>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
     @for (stat of stats(); track stat.label) {
       <div class="card card-glow stat-card">
         <div class="stat-label mb-2">{{ stat.label }}</div>
@@ -28,7 +28,8 @@
   </div>
 
   <section class="card table-card">
-    <table class="crm-table">
+    <div class="table-scroll">
+    <table class="crm-table min-w-[760px]">
       <thead>
       <tr>
         <th class="">Статья</th>
@@ -54,13 +55,13 @@
             <td class="">
               <span
                 [class]="item.statusClass"
-                class="px-2.5 py-1 rounded-full text-[9px] font-bold border"
+                class="px-2.5 py-1 rounded-full text-[9px] font-bold border whitespace-nowrap"
               >
                 {{ item.statusText }}
               </span>
             </td>
-            <td class="text-[11px] text-zinc-500 italic">{{ item.checkTime }}</td>
-            <td class="text-right space-x-2">
+            <td class="text-[11px] text-zinc-500 italic whitespace-nowrap">{{ item.checkTime }}</td>
+            <td class="text-right whitespace-nowrap space-x-2">
               <button class="btn btn-secondary btn-sm">Буст</button>
               <button class="btn btn-danger btn-sm">Удал.</button>
             </td>
@@ -68,5 +69,6 @@
         }
       </tbody>
     </table>
+    </div>
   </section>
 </div>

@@ -1,4 +1,31 @@
-:host { display: block; }
+:host { display: contents; }
+
+/* Десктоп: сайдбар в потоке. До lg — выдвижная панель поверх контента. */
+.sidebar { position: relative; }
+
+.sidebar-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgb(0 0 0 / 0.6);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.sidebar-scrim.visible { opacity: 1; pointer-events: auto; }
+
+@media (max-width: 1023.98px) {
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 50;
+    transform: translateX(-100%);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 16px 0 40px -12px rgb(0 0 0 / 0.7);
+  }
+  .sidebar.open { transform: translateX(0); }
+}
 
 .logo-mark {
   display: grid;

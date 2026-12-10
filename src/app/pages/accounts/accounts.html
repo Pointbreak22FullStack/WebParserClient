@@ -58,7 +58,7 @@
           @for (account of filteredAccounts(); track account.id; let i = $index) {
             <tr class="hover:bg-zinc-800/10 transition-colors">
               <td class="text-xs text-zinc-500">{{ i + 1 }}</td>
-              <td class="text-xs text-zinc-300 font-medium">{{ account.login }}</td>
+              <td class="text-xs text-zinc-300 font-medium"><span class="block max-w-[220px] truncate" [title]="account.login">{{ account.login }}</span></td>
 
               <td class="">
                 <span class="inline-flex items-center gap-1.5 text-xs text-zinc-300">

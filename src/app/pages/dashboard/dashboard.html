@@ -1,15 +1,18 @@
-<div class="p-4 space-y-4 animate-in fade-in duration-500">
-  <div>
-    <h1 class="text-2xl font-bold text-white tracking-tight">Дашборд</h1>
-    <p class="text-zinc-500 text-sm mt-1">Обзор системы автоматизации в реальном времени</p>
+<div class="page">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow"><i class="pi pi-objects-column text-[10px]"></i> Обзор</span>
+      <h1 class="page-title mt-1.5">Дашборд</h1>
+      <p class="page-subtitle">Обзор системы автоматизации в реальном времени</p>
+    </div>
   </div>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
     @for (stat of stats(); track stat.label) {
-      <div class="bg-[#0d0d0d] border border-zinc-800/50 rounded-xl p-5 hover:border-zinc-700/50 transition-colors">
+      <div class="bg-[#0d0d0d] border border-zinc-800/50 rounded-xl p-4 sm:p-5 min-w-0 hover:border-zinc-700/50 transition-colors">
         <p class="text-zinc-500 text-xs font-medium uppercase tracking-wider">{{ stat.label }}</p>
         <div class="mt-2 flex items-baseline gap-2">
-          <span class="text-3xl font-bold text-white">{{ stat.value }}</span>
+          <span class="text-2xl sm:text-3xl font-bold text-white">{{ stat.value }}</span>
         </div>
         <p class="mt-1 text-[11px]" [ngClass]="stat.trendClass">
           {{ stat.trend }}
@@ -18,20 +21,20 @@
     }
   </div>
 
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
 
-    <div class="space-y-6">
+    <div class="space-y-4 sm:space-y-6 min-w-0">
       <section class="bg-[#0d0d0d] border border-zinc-800/50 rounded-xl overflow-hidden">
-        <div class="px-5 py-4 border-b border-zinc-800/50 flex justify-between items-center">
+        <div class="px-5 py-4 border-b border-zinc-800/50 flex flex-wrap justify-between items-center gap-x-4 gap-y-1">
           <h2 class="text-sm font-semibold text-white">Активные воркеры</h2>
           <span class="text-[10px] text-zinc-500">Выполняются прямо сейчас</span>
         </div>
         <div class="p-5 space-y-6">
           @for (worker of workers(); track worker.id) {
             <div class="space-y-2">
-              <div class="flex justify-between text-xs">
-                <span class="text-zinc-300">{{ worker.name }} <span class="text-zinc-600">→</span> {{ worker.target }}</span>
-                <span class="text-blue-500 font-mono text-[10px] uppercase px-1.5 py-0.5 bg-blue-500/10 rounded border border-blue-500/20">running</span>
+              <div class="flex justify-between items-start gap-3 text-xs">
+                <span class="text-zinc-300 min-w-0 break-anywhere">{{ worker.name }} <span class="text-zinc-600">→</span> {{ worker.target }}</span>
+                <span class="shrink-0 text-blue-500 font-mono text-[10px] uppercase px-1.5 py-0.5 bg-blue-500/10 rounded border border-blue-500/20">running</span>
               </div>
               <div class="w-full bg-zinc-900 rounded-full h-1.5 overflow-hidden">
                 <div class="bg-blue-600 h-full transition-all duration-1000" [style.width.%]="worker.progress"></div>
@@ -45,7 +48,7 @@
         <div class="px-5 py-4 border-b border-zinc-800/50">
           <h2 class="text-sm font-semibold text-white">Очередь задач</h2>
         </div>
-        <table class="w-full text-left text-xs">
+        <div class="table-scroll"><table class="w-full min-w-[420px] text-left text-xs">
           <thead class="text-zinc-500 border-b border-zinc-800/50">
           <tr>
             <th class="px-5 py-3 font-medium">Тип</th>
@@ -69,17 +72,17 @@
               </tr>
             }
           </tbody>
-        </table>
+        </table></div>
       </section>
     </div>
 
-    <div class="space-y-6">
+    <div class="space-y-4 sm:space-y-6 min-w-0">
       <section class="bg-[#0d0d0d] border border-zinc-800/50 rounded-xl overflow-hidden">
         <div class="px-5 py-4 border-b border-zinc-800/50">
           <h2 class="text-sm font-semibold text-white">Мониторинг позиций</h2>
           <p class="text-[10px] text-zinc-500">Последние отслеживаемые URL</p>
         </div>
-        <table class="w-full text-left text-xs">
+        <div class="table-scroll"><table class="w-full min-w-[420px] text-left text-xs">
           <thead class="text-zinc-500 border-b border-zinc-800/50">
           <tr>
             <th class="px-5 py-3 font-medium">URL</th>
@@ -91,10 +94,10 @@
           <tbody class="text-zinc-400">
             @for (pos of positions(); track pos.url) {
               <tr class="border-b border-zinc-800/30">
-                <td class="px-5 py-3 truncate max-w-[120px]">{{ pos.url }}</td>
+                <td class="px-5 py-3"><span class="block truncate max-w-[160px]" [title]="pos.url">{{ pos.url }}</span></td>
                 <td class="px-5 py-3 text-center font-mono text-zinc-300">#{{ pos.rank }}</td>
                 <td class="px-5 py-3">
-                  <span class="px-2 py-0.5 rounded-full text-[9px] border" [ngClass]="pos.statusClass">
+                  <span class="px-2 py-0.5 rounded-full text-[9px] border whitespace-nowrap" [ngClass]="pos.statusClass">
                     {{ pos.status }}
                   </span>
                 </td>
@@ -102,7 +105,7 @@
               </tr>
             }
           </tbody>
-        </table>
+        </table></div>
       </section>
 
       <section class="bg-[#0d0d0d] border border-zinc-800/50 rounded-xl overflow-hidden">
@@ -112,8 +115,8 @@
         <div class="p-5 space-y-4">
           @for (log of logs(); track log.time) {
             <div class="flex gap-4 text-xs">
-              <span class="text-zinc-600 font-mono">{{ log.time }}</span>
-              <p [class]="log.class" class="flex-1">{{ log.message }}</p>
+              <span class="text-zinc-600 font-mono shrink-0">{{ log.time }}</span>
+              <p [class]="log.class" class="flex-1 min-w-0 break-anywhere">{{ log.message }}</p>
             </div>
           }
         </div>

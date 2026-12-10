@@ -1,13 +1,16 @@
-<div class="p-8 space-y-6 animate-in fade-in duration-500">
+<div class="page">
 
-  <div class="mb-8">
-    <h1 class="text-2xl font-bold text-white tracking-tight">Публикация комментариев</h1>
-    <p class="text-zinc-500 text-xs mt-1 font-mono">FR3.1 — FR3.3</p>
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow"><i class="pi pi-comments text-[10px]"></i> Инструменты</span>
+      <h1 class="page-title mt-1.5">Публикация комментариев</h1>
+      <p class="page-subtitle font-mono">FR3.1 — FR3.3</p>
+    </div>
   </div>
 
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 items-start">
 
-    <section class="bg-[#0d0d0d] border border-zinc-800/50 rounded-xl p-6 shadow-xl space-y-6">
+    <section class="bg-[#0d0d0d] border border-zinc-800/50 rounded-xl p-4 sm:p-6 shadow-xl space-y-6 min-w-0">
       <h2 class="text-sm font-semibold text-white">Новый комментарий</h2>
 
       <div class="space-y-4">
@@ -28,9 +31,9 @@
         </div>
 
         <div class="space-y-1.5">
-          <div class="flex justify-between items-center">
-            <label class="text-xs font-medium text-zinc-400">Текст комментария (до 1 000 символов)</label>
-            <span class="text-[10px] text-zinc-600 font-mono">0 / 1000</span>
+          <div class="flex justify-between items-baseline gap-3">
+            <label class="text-xs font-medium text-zinc-400 min-w-0">Текст комментария (до 1 000 символов)</label>
+            <span class="text-[10px] text-zinc-600 font-mono shrink-0">0 / 1000</span>
           </div>
           <textarea
             rows="8"
@@ -50,19 +53,19 @@
       </div>
     </section>
 
-    <section class="bg-[#0d0d0d] border border-zinc-800/50 rounded-xl p-6 shadow-xl flex flex-col h-full">
+    <section class="bg-[#0d0d0d] border border-zinc-800/50 rounded-xl p-4 sm:p-6 shadow-xl flex flex-col h-full min-w-0">
       <h2 class="text-sm font-semibold text-white mb-5">История публикаций</h2>
 
       <div class="space-y-1 divide-y divide-zinc-800/50">
         @for (item of history(); track item.id) {
           <div class="py-4 first:pt-0 group cursor-default">
-            <div class="flex justify-between items-start mb-1">
-              <span class="text-xs font-semibold text-zinc-300 group-hover:text-white transition-colors">{{ item.user }}</span>
-              <span class="text-[10px] text-zinc-600 font-mono">{{ item.time }}</span>
+            <div class="flex justify-between items-start gap-3 mb-1">
+              <span class="min-w-0 break-anywhere text-xs font-semibold text-zinc-300 group-hover:text-white transition-colors">{{ item.user }}</span>
+              <span class="text-[10px] text-zinc-600 font-mono shrink-0">{{ item.time }}</span>
             </div>
             <div class="text-[11px] text-zinc-500 mb-2">Вопрос #{{ item.questionId }}</div>
 
-            <div class="flex items-center gap-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
               <i class="pi" [ngClass]="item.statusIcon" [style.color]="item.statusColor" style="font-size: 8px;"></i>
               <span [style.color]="item.statusColor" class="text-[10px] font-medium">
                 {{ item.statusText }}
